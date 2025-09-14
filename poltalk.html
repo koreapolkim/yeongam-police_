@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <!-- 주소창/노치 뷰포트 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>🚨폴톡</title>
+
+  <!-- 스플래시 이미지(같은 폴더에 https://koreapolkim.github.io/splash/poltalk.jpg 업로드) -->
+  <link rel="preload" as="image" href="https://koreapolkim.github.io/splash/poltalk.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#007BFF">
+  <meta name="theme-color" content="#007BFF">
+
+  <style>
+    html, body { height:100%; margin:0; background:#FFF; }
+
+    .wrap{
+      /* 모든 기종에서 세로 중앙 보장 */
+      min-height:100vh;      /* 폴백 */
+      min-height:100dvh;     /* 최신 브라우저: 동적 뷰포트 높이 */
+      display:flex; align-items:center; justify-content:center;
+
+      /* 노치/홈바 안전 여백 */
+      padding:constant(safe-area-inset-top) constant(safe-area-inset-right)
+              constant(safe-area-inset-bottom) constant(safe-area-inset-left);
+      padding:env(safe-area-inset-top) env(safe-area-inset-right)
+              env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    /* PNG 자체를 35% */
+    .logo{
+      max-width:60vw; max-height:60vh;
+      width:auto; height:auto; display:block;
+      animation:fade .36s ease-out;
+    }
+
+    @keyframes fade { from{opacity:0; transform:scale(.985)} to{opacity:1; transform:scale(1)} }
+
+    /* 접근성: 모션 최소화 선호 시 애니메이션 제거 */
+    @media (prefers-reduced-motion: reduce) {
+      .logo { animation: none; }
+    }
+  </style>
+
+  <!-- JS가 꺼진 사용자도 3초 뒤 html로 이동 -->
+  <noscript><meta http-equiv="refresh" content="3;url=help.html"></noscript>
+</head>
+<body>
+  <div class="wrap">
+    <img class="logo" src="https://koreapolkim.github.io/splash/poltalk.jpg" alt="PolTalk" />
+  </div>
+
+  <script>
+    // 3초 보여주고 같은 폴더의 html로 이동
+    setTimeout(function () {
+      // replace()를 쓰면 뒤로 가기 시 스플래시를 다시 안 봄
+      window.location.replace('help.html');
+    }, 3000);
+  </script>
+</body>
+</html>
